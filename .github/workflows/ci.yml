@@ -1,0 +1,30 @@
+name: UniOHOS/gki-sdk Unit Tests & Hygiene Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Hygiene & DCO Gate
+        run: python3 scripts/check_hygiene.py
+      - name: Run Zero-Blob Unit Tests & CLI Smoke Suite
+        run: |
+          python3 -m py_compile gki_porting_sdk/*.py gki_porting_sdk/tools/*.py tests/*.py
+          python3 -m unittest discover -s tests -v
+          pip install --no-deps -e .
+          gki-abi-gate --help >/dev/null
+          gki-kcfi-ko-gate --help >/dev/null
+          gki-module-inventory --help >/dev/null

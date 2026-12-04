@@ -4,23 +4,13 @@
 
 **纯 Python 零外部依赖跨芯片 GKI 6.x 内核 ABI、KMI、KCFI、BTF 与设备树离线校验工具箱**
 
-> **开发阶段、合规脱敏说明与共建邀请**
->
-> 当前项目仍处于**早期积极完善阶段**，相关文档、接口与仓库结构后续可能会发生重大变更，暂不具备生产稳定性，使用前请充分知悉相关风险。
->
-> 同时，出于开源许可证、第三方商标与合规性考虑，公开仓库中的部分代码、配置与路径已作**脱敏、参数化或裁剪处理**，不包含任何闭源固件或不适合公开托管的内容；开发者在自有设备上构建或适配时，需结合自身环境阅读相关代码并自行修订、配置或补充后方可正常使用。十分欢迎各位开发者通过 Issue、Discussions 与 Pull Request 积极加入 UniOHOS，一起完善各模块与更多机型支持。
-
-> **法律与商标非官方免责声明**
->
-> **UniOHOS** 是面向鸿蒙生态移植开发与多硬件平台适配的独立非营利开源技术社区。
-> 1. **非官方声明**：本社区与华为技术有限公司（Huawei）、开放原子开源基金会（OpenAtom Foundation）、小米科技有限责任公司（Xiaomi）、高通（Qualcomm）、联发科（MediaTek）、Arm Limited 或任何终端制造商**均无隶属、合作、授权或官方背书关系**。文档中提及的 `OpenHarmony`、`HarmonyOS`、`鸿蒙`、`Xiaomi`、`HyperOS`、`XRING`、`玄戒`、`Snapdragon`、`Dimensity` 等名称均为各自权利人的商标，此处仅依据商标法「指示性合理使用（Nominative Fair Use）」原则客观描述兼容硬件与接口规格。
-> 2. **零专有二进制托管原则**：`UniOHOS` 与 `UniOHOS-Devices` 旗下所有 Git 源码仓库仅存放原创开源代码、构建配方与文档；**绝不存储、托管或再分发任何提取自商业零售设备的专有系统镜像、闭源动态库、闭源内核模块、可信应用、闭源固件或商业应用包**。
+> **开发阶段与合规说明**：UniOHOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
 
 ## 简介
 
-在现代 Android GKI 6.6 / 6.18 平台上编译自定义 Linux 内核或树外 `.ko` 扩展模块时，符号 CRC 漂移（`EXTENDED_MODVERSIONS`）、ARM64 `GOT (311/312)` 重定位、`.this_module` 尺寸不对齐或设备树叠加层异常，都会导致真机拒绝加载模块或启动失败。`UniOHOS/gki-sdk` 仅依赖 Python 标准库（`>= 3.9`，零第三方依赖，源码单一归口于 `gki_porting_sdk/tools/`），可在刷机前于电脑本地离线完成上述内核二进制兼容性与设备树校验。
+在现代 Android GKI 6.6 / 6.18 平台上编译自定义 Linux 内核或树外 `.ko` 扩展模块时，符号 CRC 漂移（`EXTENDED_MODVERSIONS`）、ARM64 `GOT (311/312)` 重定位、`.this_module` 尺寸不对齐或设备树叠加层异常，都会导致真机拒绝加载模块或启动失败。`UniOHOS/gki-sdk` 仅依赖 Python 标准库（`>= 3.9`，零第三方依赖，源码单一归口于 `gki_porting_sdk/tools/`），可在刷机前于宿主机本地离线完成内核二进制兼容性与设备树校验。
 
 ---
 
@@ -57,6 +47,8 @@ python3 scripts/check_hygiene.py
 
 完整 Stage 1 验证流程详见 [设备移植指南](https://uniohos.github.io/docs/zh/guide/porting-guide)。
 
-## 许可证
+## 许可证与合规
 
-采用 [MIT License](LICENSE) 开源发布（辅助合规门禁脚本 `scripts/check_hygiene.py` 采用 `Apache-2.0`）。
+- 采用 [MIT License](LICENSE) 开源发布（`scripts/check_hygiene.py` 采用 `Apache-2.0`）。
+- **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
+- **非官方声明**：本项目为独立开源社区维护，与各芯片及终端厂商无隶属或背书关系，文中品牌名称仅用于硬件兼容说明。
